@@ -6,3 +6,7 @@ app = FastAPI(title = "Mini-correcteur")
 def health():
     return {"status": "ok"}
 
+
+@app.get("/bonjour/{nom}")
+def bonjour(nom: str):
+    return {"message": f"Bonjour, {nom}"}
