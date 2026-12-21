@@ -1,4 +1,4 @@
-from app.analyse import compter_mots
+from app.analyse import compter_mots, compter_phrases
 
 def test_trois_mots():
     assert compter_mots("Bonjour le monde") == 3
@@ -9,4 +9,14 @@ def test_vide_mots():
 def test_espaces_multiples():
     assert compter_mots("Bonjour   le   monde") == 3
 
+def test_trois_phrases():
+    assert compter_phrases("Bonjour le monde. Comment cava? Bien!") == 3
 
+def test_points_multiples_phrases():
+    assert compter_phrases("Bonjour le monde... Comment cava?? Bien!!") == 3
+
+def test_phrases_vide():
+    assert compter_phrases("") == 0
+
+def test_phrases_sans_points():
+    assert compter_phrases("Bonjour le monde") == 1
