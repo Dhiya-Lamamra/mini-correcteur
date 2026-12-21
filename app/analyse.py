@@ -4,7 +4,14 @@ def compter_mots(texte : str) -> int:
     mots = texte.split()
     return(len(mots))
 
-def compter_phrases(texte : str) -> int :
+def decouper_phrases(texte : str) -> list[str] :
     morceaux = re.split(r'[.!?]+',texte)
-    phrases = [m for m in morceaux if m.strip()]
-    return(len(phrases) )
+    return [m for m in morceaux if m.strip()]
+
+def compter_phrases(texte : str) -> int :
+    return(len(decouper_phrases(texte)))
+
+def phrases_trop_longues(texte : str, limite: int = 25) -> list[str] :
+    return [ p for p in decouper_phrases(texte) if compter_mots(p) > limite]
+
+
