@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from app.analyse import compter_mots, compter_phrases, phrases_trop_longues,mots_repetes, decouper_phrases
+from app.analyse import compter_mots, compter_phrases, phrases_trop_longues,mots_repetes
 
 class Texte(BaseModel):
     texte: str
