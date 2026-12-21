@@ -6,7 +6,7 @@ def compter_mots(texte : str) -> int:
 
 def decouper_phrases(texte : str) -> list[str] :
     morceaux = re.split(r'[.!?]+',texte)
-    return [m for m in morceaux if m.strip()]
+    return [m.strip() for m in morceaux if m.strip()]
 
 def compter_phrases(texte : str) -> int :
     return(len(decouper_phrases(texte)))

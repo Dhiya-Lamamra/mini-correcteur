@@ -1,4 +1,4 @@
-from app.analyse import compter_mots, compter_phrases, phrases_trop_longues
+from app.analyse import compter_mots, compter_phrases, phrases_trop_longues,decouper_phrases
 
 def test_trois_mots():
     assert compter_mots("Bonjour le monde") == 3
@@ -29,7 +29,9 @@ def test_phrase_courte_non_detectee():
     texte = "mot " * 24 + "."
     assert len(phrases_trop_longues(texte)) == 0
 
-def test_limmite_personalisee():
+def test_limite_personalisee():
     texte = "mot pour tester la limite."
     assert len(phrases_trop_longues(texte, limite = 4)) == 1
 
+def test_phrases_sans_espaces():
+    assert decouper_phrases(" Bonjour le monde. Comment cava?") == ["Bonjour le monde", "Comment cava?"]
