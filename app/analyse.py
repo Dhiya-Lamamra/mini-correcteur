@@ -1,4 +1,5 @@
 import re
+from collections import Counter
 
 def compter_mots(texte : str) -> int:
     mots = texte.split()
@@ -13,5 +14,10 @@ def compter_phrases(texte : str) -> int :
 
 def phrases_trop_longues(texte : str, limite: int = 25) -> list[str] :
     return [ p for p in decouper_phrases(texte) if compter_mots(p) > limite]
+
+def mots_repetes(texte: str, minimum: int = 2) -> dict[str,int]:
+    mots = re.findall(r"\w+", texte.lower())
+    compteur = Counter(mots)
+    return {mot: n for mot, n in compteur.items() if n>=minimum}
 
 

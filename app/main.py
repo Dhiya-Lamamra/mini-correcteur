@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from app.analyse import compter_mots, compter_phrases, phrases_trop_longues
+from app.analyse import compter_mots, compter_phrases, phrases_trop_longues,mots_repetes, decouper_phrases
 
 class Texte(BaseModel):
     texte: str
@@ -22,5 +22,6 @@ def analyser(donnee : Texte):
         "mots": compter_mots(donnee.texte),
         "phrases": compter_phrases(donnee.texte),
         "phrases_trop_longues": phrases_trop_longues(donnee.texte),
+        "mots_repetes": mots_repetes(donnee.texte),
     }
 
